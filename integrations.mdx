@@ -1,0 +1,181 @@
+---
+title: Integrations
+description: Connect OWL.BiKe to third-party services for seamless workflows.
+---
+
+## Overview
+
+OWL.BiKe integrates with popular e-commerce platforms, CRM systems, and other tools to streamline your support workflows. Use webhooks for real-time notifications or embed custom JavaScript for tailored experiences. Start with pre-built connectors or build your own.
+
+<Columns cols={2}>
+  <Card title="E-commerce Sync" icon="shopping-cart" href="#ecommerce-sync">
+    Sync orders, customers, and tickets with Shopify or WooCommerce.
+  </Card>
+  <Card title="CRM Tools" icon="users" href="#crm-tools">
+    Connect to Zendesk, Intercom, or HubSpot for unified customer data.
+  </Card>
+  <Card title="Webhooks" icon="zap" href="#webhooks">
+    Receive events like new tickets or order updates instantly.
+  </Card>
+  <Card title="Custom Embeds" icon="code" href="#custom-embeds">
+    Add OWL.BiKe widgets to your site with simple scripts.
+  </Card>
+</Columns>
+
+## E-commerce Platform Sync
+
+Sync OWL.BiKe with your store to automatically create tickets from orders or refunds.
+
+<Tabs>
+  <Tab title="Shopify" icon="shopping-bag">
+    Install the OWL.BiKe app from the Shopify App Store. Grant permissions for orders and customers.
+
+    <CodeGroup tabs="JavaScript,Node.js">
+      ```javascript
+      // Shopify webhook handler
+      const handleOrderCreated = async (order) => {
+        await fetch('https://api.example.com/v1/tickets', {
+          method: 'POST',
+          headers: { 'Authorization': `Bearer ${YOUR_API_KEY}` },
+          body: JSON.stringify({
+            title: `New Order #${order.id}`,
+            customerEmail: order.customer.email
+          })
+        });
+      };
+      ```
+      ```javascript
+      // Node.js server example
+      const express = require('express');
+      const app = express();
+      app.post('/webhooks/shopify/order', express.json(), (req, res) => {
+        // Create OWL.BiKe ticket
+        console.log('Order created:', req.body);
+        res.status(200).send('OK');
+      });
+      ```
+    </CodeGroup>
+  </Tab>
+  <Tab title="WooCommerce" icon="wordpress">
+    Use the OWL.BiKe plugin for WordPress. Configure API keys in WooCommerce > Settings > Integrations.
+  </Tab>
+</Tabs>
+
+<Callout kind="tip">
+  Test integrations in sandbox mode first to avoid affecting live data.
+</Callout>
+
+## CRM and Ticketing Tools
+
+Link OWL.BiKe to your CRM for bidirectional sync of customer interactions.
+
+<Columns cols={3}>
+  <Card title="Zendesk" icon="life-buoy" href="#">
+    Two-way ticket sync with custom fields.
+  </Card>
+  <Card title="Intercom" icon="message-circle" href="#">
+    Import conversations as OWL.BiKe threads.
+  </Card>
+  <Card title="HubSpot" icon="mail" href="#">
+    Associate tickets with CRM contacts.
+  </Card>
+</Columns>
+
+## Webhook Setup
+
+Set up webhooks to push OWL.BiKe events to your backend.
+
+<Steps>
+  <Step title="Create Webhook" icon="plus">
+    Navigate to OWL.BiKe Dashboard > Integrations > Webhooks. Click "New Webhook".
+    
+    <ParamField path="events" param-type="array" required="true">
+      Events like `ticket.created`, `ticket.updated`.
+    </ParamField>
+    
+    <ParamField query="secret" param-type="string" required="false">
+      Optional HMAC signature secret.
+    </ParamField>
+  </Step>
+  <Step title="Configure Endpoint" icon="link">
+    Enter your endpoint URL, e.g., `https://your-webhook-url.com/owl-bike`.
+  </Step>
+  <Step title="Verify Payload" icon="check-circle">
+    OWL.BiKe sends a test event. Respond with `200 OK`.
+  </Step>
+</Steps>
+
+<Response tabs="Success,Retry">
+```json
+{
+  "event": "ticket.created",
+  "ticket": {
+    "id": "tck_123",
+    "title": "Order Issue",
+    "customer": {
+      "email": "user@example.com"
+    }
+  }
+}
+```
+
+```json
+{
+  "error": "Invalid signature",
+  "retry": true
+}
+```
+</Response>
+
+```mermaid
+sequenceDiagram
+    OWL.BiKe->>+Your Server: POST /webhook (ticket.created)
+    Your Server->>-OWL.BiKe: 200 OK
+    Note over OWL.BiKe,Your Server: Retry on 4xx/5xx
+```
+
+## Custom JavaScript Embeds
+
+Embed OWL.BiKe widgets directly into your site.
+
+<CodeGroup tabs="Basic,Advanced">
+  ```html
+  <!-- Help widget -->
+  <script src="https://js.owl.bike/latest.js"></script>
+  <div id="owl-bike-widget"></div>
+  <script>
+    OWLBiKe.init('YOUR_API_KEY', { container: '#owl-bike-widget' });
+  </script>
+  ```
+  ```html
+  <!-- Custom ticket form -->
+  <script src="https://js.owl.bike/latest.js"></script>
+  <script>
+    OWLBiKe.init('YOUR_API_KEY', {
+      theme: 'dark',
+      onTicketSubmit: (data) => {
+        console.log('Ticket data:', data);
+      }
+    });
+  </script>
+  ```
+</CodeGroup>
+
+<Callout kind="alert">
+  Replace `YOUR_API_KEY` with your actual key from OWL.BiKe Dashboard > API Keys. Never expose it client-side in production.
+</Callout>
+
+## Next Steps
+
+<Board title="Integration Roadmap">
+  <BoardColumn title="Quick Wins" color="2" icon="check-circle">
+    <BoardCard title="Shopify Sync" description="Enable order tickets" icon="shopping-cart" />
+    <BoardCard title="Webhook Test" description="Verify events flow" icon="zap" />
+  </BoardColumn>
+  <BoardColumn title="In Progress">
+    <BoardCard title="Zendesk Link" description="Two-way sync setup" icon="users" dueDate="2024-12-15" />
+  </BoardColumn>
+  <BoardColumn title="Planned">
+    <BoardCard title="Slack Notifications" description="Alert team on new tickets" icon="message-circle" />
+  </BoardColumn>
+</Board>

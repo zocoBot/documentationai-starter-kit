@@ -1,0 +1,130 @@
+---
+title: Quickstart
+description: Account setup and first steps to launch your OWL.BiKe help center quickly.
+---
+
+## Get Started in Minutes
+
+OWL.BiKe helps you build a self-service help center for your customers. Follow these steps to set up your account, configure basics, create your first article, and publish your help center.
+
+<Callout kind="info">
+**Prerequisites:**
+- A valid email address
+- Admin access to your domain for custom branding
+- Optional: Your `{API_KEY}` from a previous integration
+</Callout>
+
+## Step 1: Sign Up for an Account
+
+Create your OWL.BiKe account to access the dashboard.
+
+<Steps>
+  <Step title="Visit Dashboard" icon="external-link">
+    Navigate to `https://dashboard.example.com/signup` and click **Sign Up**.
+  </Step>
+  <Step title="Enter Details" icon="user">
+    Provide your email, create a password, and verify your account via email.
+  </Step>
+  <Step title="Complete Onboarding" icon="check-circle">
+    Select your plan and customize basic branding with your logo and colors (e.g., `#3B82F6`).
+  </Step>
+</Steps>
+
+## Step 2: Configure Basic Settings
+
+Set up your help center's appearance and domain.
+
+<Tabs>
+  <Tab title="Branding" icon="palette">
+    In the dashboard, go to **Settings > Branding**:
+    
+    - Upload your logo
+    - Set primary color to `#3B82F6`
+    - Add your slogan: "Find answers in our OWL.BiKe help center"
+  </Tab>
+  <Tab title="Domain" icon="globe">
+    Connect a custom subdomain:
+    
+    1. Add a CNAME record: `help.yourdomain.com` → `owlbike.example.com`
+    2. Verify in **Settings > Domains**
+  </Tab>
+</Tabs>
+
+## Step 3: Create Your First Article
+
+Articles form the core of your knowledge base.
+
+<Steps>
+  <Step title="New Article" icon="plus">
+    Click **New Article** in the dashboard.
+  </Step>
+  <Step title="Add Content" icon="edit-3">
+    Enter title like "How to Contact Us" and rich text content.
+  </Step>
+  <Step title="Categorize" icon="folder">
+    Assign to a category such as "Shipping and Tracking".
+    
+    <CodeGroup tabs="JSON,CLI">
+    ````json
+    {
+      "title": "How to Contact Us",
+      "category": "support",
+      "tags": ["faq", "contact"]
+    }
+    ````
+    ````bash
+    owl-bike article create --title "How to Contact Us" --category support
+    ````
+    </CodeGroup>
+  </Step>
+</Steps>
+
+## Step 4: Embed or Publish
+
+Make your help center live.
+
+Choose your deployment method:
+
+<CodeGroup tabs="Embed,Hosted">
+  ````html
+  <!-- Embed script for your site -->
+  <script src="https://cdn.owlbike.example.com/embed.js" 
+          data-help-center="your-help-center-id">
+  </script>
+  ````
+  ````javascript
+  // React/Vue embed example
+  import { OWLBiKeEmbed } from '@owlbike/embed';
+  
+  <OWLBiKeEmbed centerId="your-help-center-id" />
+  ````
+</CodeGroup>
+
+For hosted: Your help center is live at `https://help.yourdomain.com`.
+
+<Callout kind="tip">
+Test your help center by searching for your first article. Ensure it matches your brand colors.
+</Callout>
+
+## Next Steps
+
+Explore advanced features:
+
+<Columns cols={2}>
+  <Card title="Authentication" icon="shield" href="/authentication">
+    Secure your help center with user logins and SSO.
+  </Card>
+  <Card title="Configuration" icon="settings" href="/configuration">
+    Advanced settings for SEO, analytics, and webhooks.
+  </Card>
+  <Card title="Categories" icon="layers" href="/guides">
+    Organize articles into Shipping, Returns, and more.
+  </Card>
+  <Card title="Analytics" icon="bar-chart-3" href="/changelog">
+    Track visitor engagement and popular queries.
+  </Card>
+</Columns>
+
+<Expandable title="Troubleshooting Common Issues" default-open="false">
+If embedding fails, check your `{HELP_CENTER_ID}` and CORS settings. For domain issues, verify DNS propagation takes up to 48 hours.
+</Expandable>

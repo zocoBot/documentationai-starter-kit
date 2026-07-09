@@ -1,0 +1,129 @@
+---
+title: Features
+description: Core capabilities of OWL.BiKe and common use cases for customer support.
+---
+
+## Overview
+
+OWL.BiKe provides essential tools for building and managing a customer support help center. You can organize knowledge bases, enhance search experiences, collect user feedback, and track performance through analytics. These features streamline support operations and improve customer satisfaction.
+
+<Columns cols={2}>
+  <Card title="Article Management" icon="book-open" href="#article-management">
+    Create, edit, and publish support articles efficiently.
+  </Card>
+  <Card title="Search Tools" icon="search" href="#search-tools">
+    Implement powerful search and navigation for quick answers.
+  </Card>
+  <Card title="Feedback Collection" icon="thumbs-up" href="#feedback">
+    Gather customer insights directly from your help center.
+  </Card>
+  <Card title="Analytics Dashboard" icon="bar-chart-3" href="#analytics">
+    Monitor usage and optimize content performance.
+  </Card>
+</Columns>
+
+<Callout kind="tip">
+  Start with category organization to structure your content logically before adding advanced features.
+</Callout>
+
+## Article and Category Management
+
+Manage your knowledge base by creating categories and articles. Categories group related topics, such as "Shipping" or "Returns," while articles provide detailed answers.
+
+<Steps>
+  <Step title="Create a Category" icon="folder-plus">
+    Navigate to the admin dashboard and select "Categories." Enter a name like "Shipping and Tracking" and save.
+  </Step>
+  <Step title="Add Articles" icon="plus">
+    Within the category, click "New Article." Write content, add tags, and publish.
+  </Step>
+  <Step title="Organize Hierarchy" icon="layers">
+    Nest categories for subtopics, like "Shipping > International."
+  </Step>
+</Steps>
+
+Use the API to automate article creation:
+
+<CodeGroup tabs="JavaScript,Python">
+  ```javascript
+  const response = await fetch('https://api.example.com/v1/articles', {
+    method: 'POST',
+    headers: { 'Authorization': 'Bearer YOUR_API_KEY' },
+    body: JSON.stringify({
+      title: 'How to Track Orders',
+      categoryId: 'cat_123',
+      content: 'Track your order here...'
+    })
+  });
+  ```
+  ```python
+  import requests
+  response = requests.post('https://api.example.com/v1/articles',
+    headers={'Authorization': 'Bearer YOUR_API_KEY'},
+    json={
+      'title': 'How to Track Orders',
+      'categoryId': 'cat_123',
+      'content': 'Track your order here...'
+    }
+  )
+  ```
+</CodeGroup>
+
+## Search and Navigation Tools
+
+Enhance discoverability with built-in search, breadcrumbs, and related articles. Customers find answers faster, reducing support tickets.
+
+<Tabs>
+  <Tab title="Basic Search" icon="search">
+    Enable full-text search across articles. Configure relevance scoring in settings.
+  </Tab>
+  <Tab title="Advanced Filters" icon="filter">
+    Add filters by category, tags, or date. Example query: `shipping > international`.
+  </Tab>
+  <Tab title="Navigation Breadcrumbs" icon="chevrons-right">
+    Show paths like Home > Shipping > Tracking for better orientation.
+  </Tab>
+</Tabs>
+
+## Customer Feedback Collection
+
+Collect feedback via reactions, comments, or surveys on articles. Use this data to prioritize content updates.
+
+<Board title="Feedback Workflow">
+  <BoardColumn title="New Feedback" color="0" icon="message-circle">
+    <BoardCard title="Confusing returns policy" description="User rated 2/5 stars" icon="thumbs-down" createdAt="2024-10-15" />
+    <BoardCard title="Great shipping guide" description="User suggested more images" icon="thumbs-up" />
+  </BoardColumn>
+  <BoardColumn title="In Review" color="1" icon="loader-2">
+    <BoardCard title="Update promo codes article" description="Multiple requests for clarity" dueDate="2024-10-20" author="Support Team" />
+  </BoardColumn>
+  <BoardColumn title="Resolved" color="2" icon="check-circle">
+    <BoardCard title="Fixed tracking link" description="Article updated with new URL" createdAt="2024-10-10" />
+  </BoardColumn>
+</Board>
+
+## Analytics Dashboard
+
+Track key metrics like article views, search queries, and popular categories. Identify gaps and measure improvements.
+
+<Expandable title="Dashboard Metrics" default-open="true">
+  View top-searched terms, bounce rates, and conversion to satisfaction scores. Export data for reports.
+
+  ```javascript
+  // Fetch analytics data
+  const analytics = await fetch('https://api.example.com/v1/analytics?period=30d', {
+    headers: { 'Authorization': 'Bearer YOUR_API_KEY' }
+  }).then(res => res.json());
+
+  console.log(analytics.topArticles); // Array of popular content
+  ```
+</Expandable>
+
+<Columns cols={2}>
+  <Card title="Next: Quickstart" icon="zap" href="/quickstart">
+    Set up your first help center in minutes.
+  </Card>
+  <Card title="Authentication" icon="shield" href="/authentication">
+    Secure your admin access.
+  </Card>
+</Columns>

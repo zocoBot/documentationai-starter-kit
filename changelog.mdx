@@ -1,0 +1,108 @@
+---
+title: Changelog
+description: Version history with recent updates and changes for OWL.BiKe.
+---
+
+## Overview
+
+Track the latest improvements, new features, and fixes for OWL.BiKe. You receive automatic updates, but check this changelog for details on changes that might affect your setup. Review breaking changes before upgrading.
+
+<Callout kind="info">
+  To check your current version, navigate to Settings > About in the OWL.BiKe dashboard.
+</Callout>
+
+## Recent Releases
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added route optimization for bike trips with real-time traffic integration.
+- Introduced repair scheduling calendar synced with your local bike shops.
+- New promotions dashboard to track order discounts and loyalty points.
+
+## Improvements
+
+- Enhanced GPS tracking accuracy by `>20%` during urban rides.
+- Faster loading times for shipment tracking pages.
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Integrated payment reminders for outstanding orders.
+- Added returns portal with one-click label generation.
+
+## Bug Fixes
+
+- Fixed shipment tracking delays for international deliveries.
+- Resolved login issues on mobile browsers.
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["breaking", "feature"]}>
+
+## Breaking Changes
+
+- Updated API endpoints from `/v1/track` to `/v2/track` for better scalability. Update your integrations.
+
+## New Features
+
+- Core bike order management with real-time status updates.
+- Initial shipping and returns tracking system.
+- User dashboard for order history and promotions.
+
+</Update>
+
+## Upgrade Guide
+
+Follow these steps to ensure a smooth upgrade to the latest version.
+
+<Steps>
+  <Step title="Backup Data" icon="database">
+    Export your ride history and order data from Settings > Export.
+  </Step>
+  <Step title="Check Integrations" icon="settings">
+    Review API calls for breaking changes listed above.
+  </Step>
+  <Step title="Update App" icon="download">
+    Download the latest version from the OWL.BiKe dashboard or app store.
+  </Step>
+  <Step title="Verify" icon="check-circle">
+    Test key features like tracking and repairs.
+  </Step>
+</Steps>
+
+## Roadmap
+
+View upcoming priorities in this development board.
+
+<Board title="Q4 2024 Roadmap">
+  <BoardColumn title="Planned" color="0" icon="calendar">
+    <BoardCard title="Webhook Support" description="Real-time order notifications" icon="zap" dueDate="2024-12-01" />
+    <BoardCard title="Partner Program API" description="Integrate with bike shops" icon="users" />
+  </BoardColumn>
+  <BoardColumn title="In Progress" color="1" icon="loader-2">
+    <BoardCard title="Advanced Analytics" description="Ride performance metrics" icon="bar-chart-3" author="Dev Team" />
+  </BoardColumn>
+  <BoardColumn title="Completed" color="2" icon="check-circle">
+    <BoardCard title="Mobile Push Notifications" description="Order status alerts" createdAt="2024-10-15" />
+  </BoardColumn>
+</Board>
+
+## Quick Navigation
+
+<Columns cols={2}>
+  <Card title="Breaking Changes" icon="alert-triangle" href="#recent-releases">
+    Review impacts from recent releases.
+  </Card>
+  <Card title="Feature Requests" icon="sparkles" href="https://feedback.owl.bike">
+    Submit ideas for future versions (opens in new tab).
+  </Card>
+</Columns>
+
+<Callout kind="tip">
+  This changelog serves as a starter template. Customize entries to match your OWL.BiKe release history.
+</Callout>
