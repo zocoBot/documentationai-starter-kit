@@ -20,7 +20,7 @@
             "pages": [
               {
                 "title": "Welcome!",
-                "path": "FAQS"
+                "path": "welcome"
               }
             ]
           }
