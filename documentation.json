@@ -19,8 +19,8 @@
             "icon": "rocket",
             "pages": [
               {
-                "title": "Introduction",
-                "path": "introduction"
+                "title": "FAQs ",
+                "path": "FAQS"
               }
             ]
           },
