@@ -69,10 +69,6 @@
             "expandable": false,
             "pages": [
               {
-                "title": "How to Track Order",
-                "path": "help-center/faq/how-to-track-order"
-              },
-              {
                 "title": "Returns & Refunds",
                 "path": "help-center/faq/returns-and-refunds"
               },
@@ -91,25 +87,10 @@
             ]
           },
           {
-            "group": "Troubleshooting",
-            "icon": "alert-triangle",
-            "expandable": false,
-            "pages": [
-              {
-                "title": "App Crash on Start",
-                "path": "help-center/troubleshooting/app-crash-on-start"
-              }
-            ]
-          },
-          {
             "group": "Guides",
             "icon": "book-open",
             "expandable": false,
             "pages": [
-              {
-                "title": "How to Schedule Delivery",
-                "path": "help-center/guides/how-to-schedule-delivery"
-              },
               {
                 "title": "Size & Fit",
                 "path": "help-center/guides/size-and-fit"
