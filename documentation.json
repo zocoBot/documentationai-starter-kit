@@ -23,17 +23,6 @@
                 "path": "FAQS"
               }
             ]
-          },
-          {
-            "group": "Advanced",
-            "icon": "settings",
-            "pages": [
-              {
-                "title": "Integrations",
-                "path": "integrations",
-                "icon": "plug"
-              }
-            ]
           }
         ]
       },
