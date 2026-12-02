@@ -26,17 +26,6 @@
             ]
           },
           {
-            "group": "Core Concepts",
-            "icon": "layers",
-            "pages": [
-              {
-                "title": "Features",
-                "path": "features",
-                "icon": "grid"
-              }
-            ]
-          },
-          {
             "group": "Advanced",
             "icon": "settings",
             "pages": [
