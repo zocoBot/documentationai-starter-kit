@@ -41,16 +41,16 @@
             "expandable": false,
             "pages": [
               {
-                "title": "Returns & Refunds",
-                "path": "help-center/faq/returns-and-refunds"
+                "title": "General Questions",
+                "path": "help-center/faq/general-questions"
               },
               {
                 "title": "Shipping",
                 "path": "help-center/faq/shipping"
               },
               {
-                "title": "General Questions",
-                "path": "help-center/faq/general-questions"
+                "title": "Returns & Refunds",
+                "path": "help-center/faq/returns-and-refunds"
               },
               {
                 "title": "Become a Partner",
