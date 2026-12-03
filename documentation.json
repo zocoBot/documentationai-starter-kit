@@ -85,5 +85,10 @@
   "logo-light": "https://blob-cdn.documentation.ai/org-0ccc17ee-e5a1-4ac8-94af-2a0fb253b983/doc-32d7c454-806e-412d-af2a-49a9a661909c/1796324566025-9leufi0xedr-owl-spreadwing-logo-black.webp?fm=auto&auto=compress%2Cformat",
   "background": {
     "decoration": "grid"
-  }
+  },
+  "customCss": [
+    {
+      "src": "styles/overrides.css"
+    }
+  ]
 }
