@@ -90,5 +90,6 @@
     {
       "src": "styles/overrides.css"
     }
-  ]
+  ],
+  "logo-href": "https://owl.bike"
 }
