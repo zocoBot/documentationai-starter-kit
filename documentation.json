@@ -2,10 +2,14 @@
   "name": "OWL.BiKe",
   "colors": {
     "light": {
-      "brand": "#3B82F6"
+      "brand": "#FF10A4",
+      "heading": "#1a1a1a",
+      "text": "#374151"
     },
     "dark": {
-      "brand": "#87B1F6"
+      "brand": "#FF10A4",
+      "heading": "#f2f2f2",
+      "text": "#c1c1c1"
     }
   },
   "navigation": {
@@ -76,5 +80,10 @@
         ]
       }
     ]
+  },
+  "logo-dark": "https://blob-cdn.documentation.ai/org-0ccc17ee-e5a1-4ac8-94af-2a0fb253b983/doc-32d7c454-806e-412d-af2a-49a9a661909c/1796324548211-91yb19a6m0f-owl-spreadwing-logo-white.webp?fm=auto&auto=compress%2Cformat",
+  "logo-light": "https://blob-cdn.documentation.ai/org-0ccc17ee-e5a1-4ac8-94af-2a0fb253b983/doc-32d7c454-806e-412d-af2a-49a9a661909c/1796324566025-9leufi0xedr-owl-spreadwing-logo-black.webp?fm=auto&auto=compress%2Cformat",
+  "background": {
+    "decoration": "grid"
   }
 }
