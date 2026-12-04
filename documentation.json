@@ -46,19 +46,33 @@
             "pages": [
               {
                 "title": "General Questions",
-                "path": "help-center/faq/general-questions"
+                "path": "help-center/faq/general-questions",
+                "icon": "badge-info"
               },
               {
                 "title": "Shipping",
-                "path": "help-center/faq/shipping"
+                "path": "help-center/faq/shipping",
+                "icon": "fa-regular:truck"
               },
               {
                 "title": "Returns & Refunds",
-                "path": "help-center/faq/returns-and-refunds"
+                "path": "help-center/faq/returns-and-refunds",
+                "icon": "tabler:shopping-cart-pin"
               },
               {
                 "title": "Become a Partner",
-                "path": "help-center/faq/become-a-partner"
+                "path": "help-center/faq/become-a-partner",
+                "icon": "handshake"
+              },
+              {
+                "title": "Team OWL",
+                "path": "team-owl",
+                "icon": "bike"
+              },
+              {
+                "title": "Zwift For the Rest of Us",
+                "path": "zwift-for-the-rest-of-us",
+                "icon": "tabler:bike"
               }
             ]
           },
