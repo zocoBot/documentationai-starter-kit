@@ -2,12 +2,12 @@
   "name": "OWL.BiKe",
   "colors": {
     "light": {
-      "brand": "#FF10A4",
+      "brand": "#D3B575",
       "heading": "#1a1a1a",
       "text": "#374151"
     },
     "dark": {
-      "brand": "#FF10A4",
+      "brand": "#D3B575",
       "heading": "#f2f2f2",
       "text": "#c1c1c1"
     }
